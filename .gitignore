@@ -1,22 +1,56 @@
-# Node
+# ===========================
+# Python
+# ===========================
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+
+# ===========================
+# Node.js
+# ===========================
 node_modules/
+frontend/node_modules/
 npm-debug.log*
 
-# Python
-.venv/
-__pycache__/
-*.pyc
-
-# Environment
+# ===========================
+# Environment Variables
+# ===========================
 .env
+.env.*
 
+# ===========================
 # macOS
+# ===========================
 .DS_Store
 
-# Uploads / generated files
+# ===========================
+# Generated Files
+# ===========================
 uploads/
 storage/
 reports/
 
+# ===========================
+# ChromaDB (Vector Database)
+# ===========================
+app/database/chroma/
+
+# ===========================
 # Logs
+# ===========================
 *.log
+
+# ===========================
+# IDE
+# ===========================
+.vscode/
+.idea/
+
+# ===========================
+# Build
+# ===========================
+dist/
+build/
