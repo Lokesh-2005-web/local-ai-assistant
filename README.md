@@ -1,74 +1,35 @@
-# 🤖 Local AI Assistant
+## Project Structure
 
-A local AI assistant built with **FastAPI**, **React**, **Ollama**, and **ChromaDB** that enables document-based question answering using Retrieval-Augmented Generation (RAG). The application supports PDF uploads, semantic search, chat history, document management, and benchmarking while running completely on your local machine.
-
----
-
-# ✨ Features
-
-- 💬 AI Chat Interface
-- 📄 PDF Upload & Processing
-- 🔍 Retrieval-Augmented Generation (RAG)
-- 🧠 ChromaDB Vector Database
-- 🤖 Ollama LLM Integration
-- 📝 Chat History
-- 📚 Document Management
-- 📊 Benchmark Module
-- ⚡ FastAPI Backend
-- 🎨 React + Vite Frontend
-
----
-
-# 🛠 Tech Stack
-
-## Backend
-
-- FastAPI
-- Python
-- Ollama
-- ChromaDB
-- SQLite
-- Uvicorn
-
-## Frontend
-
-- React
-- Vite
-- JavaScript
-- CSS
-
----
-
-# 📂 Project Structure
-
-```
-local-ai-assistant
+```text
+local-ai-assistant/
 │
-├── app
-│   ├── api
-│   ├── database
-│   ├── schemas
-│   ├── services
-│   ├── utils
-│   └── main.py
+├── app/
+│   ├── api/                 # API routes
+│   ├── database/            # ChromaDB & database models
+│   ├── schemas/             # Pydantic schemas
+│   ├── services/            # RAG, LLM, embeddings, PDF processing
+│   ├── utils/               # Logger & utility functions
+│   └── main.py              # FastAPI entry point
 │
-├── frontend
-│   ├── src
-│   ├── public
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── assets/
+│   │   └── App.jsx
 │   └── package.json
 │
-├── benchmarks
-├── prompts
-├── tests
-├── README.md
-└── requirements.txt
+├── screenshots/
+├── uploads/
+├── storage/
+├── requirements.txt
+└── README.md
 ```
 
 ---
 
-# 🚀 Installation
+## Installation
 
-## Clone Repository
+### 1. Clone the Repository
 
 ```bash
 git clone git@github.com:Lokesh-2005-web/local-ai-assistant.git
@@ -77,134 +38,120 @@ cd local-ai-assistant
 
 ---
 
-## Backend Setup
-
-Create a virtual environment.
+### 2. Create a Virtual Environment
 
 ```bash
-python -m venv .venv
+python3 -m venv .venv
 ```
 
-Activate it.
+Activate it:
 
-### macOS / Linux
+**macOS / Linux**
 
 ```bash
 source .venv/bin/activate
 ```
 
-### Windows
+**Windows**
 
 ```bash
 .venv\Scripts\activate
 ```
 
-Install dependencies.
+---
+
+### 3. Install Backend Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Run the backend.
-
-```bash
-uvicorn app.main:app --reload
-```
-
 ---
 
-## Frontend Setup
+### 4. Install Frontend Dependencies
 
 ```bash
 cd frontend
 npm install
-npm run dev
+cd ..
 ```
 
 ---
 
-# 🤖 Ollama Setup
-
-Install Ollama from:
-
-https://ollama.com
-
-Download your preferred model.
-
-Example:
-
-```bash
-ollama pull llama3
-```
-
-Start Ollama.
+### 5. Start Ollama
 
 ```bash
 ollama serve
 ```
 
----
+In another terminal, pull the model (only once):
 
-# 📄 Usage
-
-1. Start the FastAPI backend.
-2. Start the React frontend.
-3. Launch Ollama.
-4. Upload PDF documents.
-5. Ask questions about uploaded documents.
-6. View previous conversations.
-7. Benchmark responses.
-
----
-
-# 📚 Core Modules
-
-- Chat
-- Document Upload
-- Retrieval-Augmented Generation
-- Embeddings
-- Vector Search
-- Benchmarking
-- Chat Storage
-
----
-
-# 📸 Screenshots
-
-You can add screenshots here later.
-
-Example:
-
-```
-screenshots/chat.png
-screenshots/upload.png
-screenshots/history.png
+```bash
+ollama pull llama3.2
 ```
 
 ---
 
-# 🔮 Future Enhancements
+### 6. Start Backend
 
-- Voice Assistant
-- Image Understanding
-- Multi-document Search
+```bash
+uvicorn app.main:app --reload --port 8001
+```
+
+---
+
+### 7. Start Frontend
+
+```bash
+cd frontend
+npm run dev
+```
+
+Open:
+
+```
+http://localhost:5173
+```
+
+---
+
+## Workflow
+
+1. Upload one or more PDF documents.
+2. Documents are split into chunks.
+3. Embeddings are generated and stored in ChromaDB.
+4. User asks questions.
+5. Relevant document chunks are retrieved.
+6. Ollama generates context-aware responses.
+7. Chat history is stored locally for future reference.
+
+---
+
+## Future Improvements
+
+- User Authentication
+- Multiple LLM Support
+- Voice-based Chat
+- Image & OCR Support
+- Cloud Deployment
 - Streaming Responses
-- Authentication
-- Docker Deployment
-- Multi-user Support
+- Conversation Export
+- Benchmark Dashboard
+- Document Management (Rename/Delete)
 
 ---
 
-# 👨‍💻 Author
+## Author
 
 **Bhukya Lokesh**
 
-B.Tech Chemical Engineering
+B.Tech Chemical Engineering  
+Indian Institute of Technology Madras (IIT Madras)
 
-Indian Institute of Technology Madras
+GitHub: https://github.com/Lokesh-2005-web
 
 ---
 
-# 📄 License
+## License
 
-Developed for educational and research purposes.
+This project is intended for educational and learning purposes.
